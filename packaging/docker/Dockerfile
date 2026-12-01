@@ -59,11 +59,12 @@ RUN curl -Ls https://github.com/krallin/tini/releases/download/v0.19.0/tini-amd6
 
 WORKDIR /
 
-FROM golang:1.22.2-bullseye AS go-build
+FROM golang:1.27.4-trixie AS go-build
 
 COPY fdbkubernetesmonitor/ /fdbkubernetesmonitor
 WORKDIR /fdbkubernetesmonitor
-RUN go build -o /fdb-kubernetes-monitor *.go
+# CGO_ENABLED=0: build a static binary so it runs on the centos:7 runtime image (glibc 2.17)
+RUN CGO_ENABLED=0 go build -o /fdb-kubernetes-monitor *.go
 
 FROM base as foundationdb-base
 

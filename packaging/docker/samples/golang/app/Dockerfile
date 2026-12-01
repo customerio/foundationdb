@@ -21,14 +21,14 @@
 # see https://github.com/moby/moby/issues/34129
 ARG FDB_VERSION
 FROM foundationdb/foundationdb:${FDB_VERSION} as fdb
-FROM golang:1.21
+FROM golang:1.27-trixie
 ARG FDB_VERSION
 
 WORKDIR /tmp
 
 RUN apt-get update
-# dnsutils is needed to have dig installed to create cluster file
-RUN apt-get install -y --no-install-recommends ca-certificates dnsutils
+# bind9-dnsutils (formerly dnsutils, a virtual package on trixie) is needed to have dig installed to create cluster file
+RUN apt-get install -y --no-install-recommends ca-certificates bind9-dnsutils
 
 RUN wget "https://github.com/apple/foundationdb/releases/download/${FDB_VERSION}/foundationdb-clients_${FDB_VERSION}-1_amd64.deb"
 RUN dpkg -i foundationdb-clients_${FDB_VERSION}-1_amd64.deb
