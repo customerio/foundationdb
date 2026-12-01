@@ -20,9 +20,9 @@
 ARG FDB_VERSION
 
 FROM foundationdb/foundationdb:${FDB_VERSION} as fdb
-FROM python:3.8-slim
+FROM python:3.13-slim-trixie
 
-RUN apt-get update; apt-get install -y dnsutils curl && rm -rf /var/lib/apt/lists/*
+RUN apt-get update; apt-get install -y bind9-dnsutils curl && rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /app
 WORKDIR /app
